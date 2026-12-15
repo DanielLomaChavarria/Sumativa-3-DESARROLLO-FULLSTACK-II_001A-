@@ -1,0 +1,12 @@
+<div class="contenedor-cuenta"><div class="container py-5"><div class="row justify-content-center"><div class="col-12 col-md-7 col-lg-6"><div class="panel-cuenta">
+  <span class="seccion-kicker">RECUPERACIÓN SIMULADA</span><h1 class="titulo-cuenta">Recuperar contraseña</h1>
+  <p class="text-secondary">Este formulario solo muestra una confirmación ficticia. No envía correos.</p>
+  <form [formGroup]="form" (ngSubmit)="recuperar()">
+    <label for="correoRecuperacion" class="form-label">Correo electrónico *</label>
+    <input id="correoRecuperacion" type="email" class="form-control mb-2" formControlName="correo">
+    <small class="form-error d-block mb-3" *ngIf="form.controls.correo.touched && form.controls.correo.invalid">Ingresa un correo válido.</small>
+    <button type="submit" class="btn btn-primario">Solicitar recuperación</button>
+  </form>
+  <p *ngIf="enviado()" class="alert alert-success mt-3">Solicitud simulada registrada. No se ha enviado ningún mensaje real.</p>
+  <a routerLink="/login" class="d-inline-block mt-3">Volver al inicio de sesión</a>
+</div></div></div></div></div>

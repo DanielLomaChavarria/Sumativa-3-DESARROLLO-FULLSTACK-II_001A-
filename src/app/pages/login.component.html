@@ -1,0 +1,27 @@
+<div class="contenedor-cuenta"><div class="container py-5"><div class="row g-4 justify-content-center">
+  <div class="col-12 col-lg-5"><div class="panel-cuenta h-100">
+    <span class="seccion-kicker">ACCESO DE DEMOSTRACIÓN</span><h1 class="titulo-cuenta">Bienvenido a Pandiwi 3D</h1>
+    <p class="text-secondary">Ingresa como cliente o administrador para probar diferentes funciones.</p>
+    <form [formGroup]="form" (ngSubmit)="ingresar()">
+      <div class="mb-3"><label for="email" class="form-label">Correo electrónico *</label>
+        <input id="email" class="form-control" type="email" formControlName="email">
+        <small class="form-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Escribe un correo válido.</small>
+      </div>
+      <div class="mb-3"><label for="clave" class="form-label">Contraseña *</label>
+        <input id="clave" class="form-control" type="password" formControlName="clave">
+        <small class="form-error" *ngIf="form.controls.clave.touched && form.controls.clave.invalid">La contraseña es obligatoria.</small>
+      </div>
+      <p *ngIf="error()" class="alert alert-danger" role="alert">{{error()}}</p>
+      <button class="btn btn-primario w-100" type="submit">Ingresar</button>
+    </form>
+    <div class="d-flex justify-content-between gap-2 flex-wrap mt-3"><a routerLink="/registro">Registrarme</a><a routerLink="/recuperar">Olvidé mi contraseña</a></div>
+  </div></div>
+  <div class="col-12 col-lg-5"><div class="panel-demo h-100">
+    <span class="seccion-kicker">USUARIOS FICTICIOS</span><h2 class="h4 fw-bold mt-2">Elige un rol</h2>
+    <p class="small text-secondary">Las cuentas no son reales y no protegen información sensible.</p>
+    <div class="demo-cuenta"><strong>👤 Cliente</strong><small>cliente@pandiwi.demo</small><code>Cliente123!</code>
+      <button type="button" class="btn btn-primario btn-sm" (click)="demo('cliente')">Usar cuenta cliente</button></div>
+    <div class="demo-cuenta"><strong>🛠️ Administrador</strong><small>admin@pandiwi.demo</small><code>Admin123!</code>
+      <button type="button" class="btn btn-primario btn-sm" (click)="demo('administrador')">Usar cuenta administrador</button></div>
+  </div></div>
+</div></div></div>

@@ -1,0 +1,89 @@
+<!-- Portada: se conserva la identidad morada de la versión HTML de Semana 3. -->
+<section class="hero" aria-label="Presentación de Pandiwi 3D">
+  <div class="container"><div class="row align-items-center gy-4">
+    <div class="col-12 col-lg-7">
+      <span class="etiqueta-superior">✦ DISEÑADO Y FABRICADO CON CREATIVIDAD</span>
+      <h1>Ideas que toman <span>forma en 3D.</span></h1>
+      <p class="hero-descripcion">Figuras, llaveros y accesorios impresos en 3D. Explora este catálogo de demostración y descubre cómo se vería nuestra tienda digital.</p>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn btn-primario" href="#catalogo">Explorar productos ↗</a>
+        <a class="btn btn-outline-light" href="#nosotros">Conócenos</a>
+      </div>
+      <div class="hero-puntos"><span>✓ Modelos personalizados</span><span>✓ Fabricación local</span><span>✓ Ideas originales</span></div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="hero-visual" aria-hidden="true"><div class="circulo-fondo"></div><div class="circulo-fondo circulo-dos"></div>
+        <div class="pieza-hero pieza-hero-a">🪐</div><div class="pieza-hero pieza-hero-b">🐉</div><div class="pieza-hero pieza-hero-c">🎮</div>
+        <div class="pastilla-hero">IMPRESIÓN 3D <span>•</span> PERSONALIZADA</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ngModel en la búsqueda, ngFor en los filtros y tarjetas, ngIf en estado vacío. -->
+<section id="catalogo" class="seccion-catalogo container py-5">
+  <div class="row align-items-end g-3 mb-3">
+    <div class="col-12 col-lg-7">
+      <span class="seccion-kicker">NUESTRO CATÁLOGO</span>
+      <h2>Creaciones para <span>cada ocasión</span></h2>
+      <p class="text-secondary mb-0">Productos y precios ficticios para la evaluación de Full Stack II.</p>
+    </div>
+    <div class="col-12 col-lg-5">
+      <label class="visually-hidden" for="buscador">Buscar productos</label>
+      <input class="form-control buscador" type="search" id="buscador" placeholder="Buscar por nombre o categoría..."
+             [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)">
+    </div>
+  </div>
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <button type="button" *ngFor="let c of categorias" class="btn btn-filtro"
+            [class.activo]="categoriaSeleccionada() === c.id" (click)="categoriaSeleccionada.set(c.id)">{{c.nombre}}</button>
+  </div>
+  <p *ngIf="mensaje()" class="alert alert-info" role="status">{{mensaje()}}</p>
+  <p *ngIf="catalogo.cargando()" class="alert alert-info" role="status">Cargando productos desde JSON Server (GET)...</p>
+  <p *ngIf="catalogo.error()" class="alert alert-danger" role="alert">{{catalogo.error()}}</p>
+  <div class="row g-4" *ngIf="productosVisibles().length; else sinProductos">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let p of productosVisibles(); let i = index">
+      <app-tarjeta-producto [producto]="p" (agregar)="agregar($event)"></app-tarjeta-producto>
+    </div>
+  </div>
+  <ng-template #sinProductos><div class="alert alert-secondary">No hay productos para los filtros seleccionados, o la API todavía no responde.</div></ng-template>
+</section>
+
+<!-- Compra de práctica: stock mediante API REST y pedidos locales, sin cobro real. -->
+<section id="carrito" class="container py-4">
+  <div class="panel-cuenta">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h4 fw-bold mb-0">🛒 Mi carrito ({{tienda.unidades()}})</h2>
+      <strong>Total: {{tienda.total() | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL'}}</strong>
+    </div>
+    <p *ngIf="!tienda.carrito().length" class="text-secondary mb-0">Tu carrito está vacío. Agrega un producto del catálogo.</p>
+    <div *ngFor="let item of tienda.carrito()" class="item-carrito align-items-center justify-content-between flex-wrap">
+      <div><strong>{{item.nombre}}</strong><div class="small text-secondary">{{item.precio | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL'}} por unidad</div></div>
+      <div class="d-flex gap-2 align-items-center">
+        <label [for]="'cant'+item.id" class="small">Cantidad</label>
+        <input [id]="'cant'+item.id" class="form-control" type="number" min="1" style="width:80px"
+               [ngModel]="item.cantidad" (ngModelChange)="cambiarCantidad(item.id, $event)">
+        <button type="button" class="btn btn-outline-danger btn-sm" (click)="tienda.quitar(item.id)">Quitar</button>
+      </div>
+    </div>
+    <div *ngIf="tienda.carrito().length" class="mt-3 d-flex flex-wrap align-items-center gap-3">
+      <button class="btn btn-primario" type="button" (click)="comprar()">Confirmar compra simulada</button>
+      <span class="small text-secondary">No se realizará ningún pago real.</span>
+    </div>
+    <p class="small mt-3 mb-0" *ngIf="!auth.tieneRol('cliente')"><a routerLink="/login">Ingresa como cliente</a> para registrar una compra ficticia.</p>
+  </div>
+</section>
+
+<section id="nosotros" class="seccion-nosotros py-5">
+  <div class="container"><div class="row g-4 align-items-center">
+    <div class="col-12 col-lg-6"><span class="seccion-kicker">¿QUIÉNES SOMOS?</span>
+      <h2>Damos vida a tus <span>ideas.</span></h2>
+      <p>Este proyecto académico se inspira en Pandiwi.Store, un emprendimiento de impresión 3D personalizada. Demuestra diseño responsivo, catálogo dinámico, servicios, validaciones y operaciones simuladas.</p>
+      <p class="small text-secondary">Versión de práctica: sin pagos, contraseñas ni pedidos reales.</p>
+    </div>
+    <div class="col-12 col-lg-6"><div class="info-grid">
+      <div><strong>4</strong><span>Categorías</span></div><div><strong>{{catalogo.productos().length}}</strong><span>Productos de ejemplo</span></div>
+      <div><strong>3</strong><span>Tamaños de pantalla</span></div><div><strong>Angular</strong><span>Framework FrontEnd</span></div>
+    </div></div>
+  </div></div>
+</section>

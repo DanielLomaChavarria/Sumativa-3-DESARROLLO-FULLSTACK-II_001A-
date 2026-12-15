@@ -1,0 +1,26 @@
+<section class="contenedor-cuenta"><div class="container py-5">
+  <div class="panel-cuenta">
+    <span class="seccion-kicker">EXPERIENCIA 3 · SEMANAS 7 Y 8</span>
+    <h1 class="titulo-cuenta">JSON estático y API REST</h1>
+    <p>Esta página permite comparar dos fuentes reales de datos consumidas mediante <code>HttpClient</code>.</p>
+    <p class="alert alert-info"><strong>Semana 7:</strong> lectura GET de <code>/data/productos-semana7.json</code> (solo lectura).
+      <strong>Semana 8:</strong> GET de <code>/api/productos</code> desde JSON Server (acepta POST, PUT y DELETE desde Administración).</p>
+    <p *ngIf="error()" class="alert alert-danger">{{error()}}</p>
+    <p *ngIf="catalogo.error()" class="alert alert-warning">{{catalogo.error()}}</p>
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <h2 class="h4">JSON estático — {{estaticos().length}} productos</h2>
+        <button type="button" class="btn btn-outline-primary mb-2" (click)="leerArchivo()">Releer archivo JSON (GET)</button>
+        <div class="table-responsive"><table class="table table-sm table-striped"><thead><tr><th>ID</th><th>Producto</th><th>Precio</th></tr></thead>
+        <tbody><tr *ngFor="let p of estaticos()"><td>{{p.id}}</td><td>{{p.nombre}}</td><td>{{p.precio | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL'}}</td></tr></tbody></table></div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <h2 class="h4">API REST — {{catalogo.productos().length}} productos</h2>
+        <button type="button" class="btn btn-primario mb-2" (click)="actualizarApi()">Consultar JSON Server (GET)</button>
+        <div class="table-responsive"><table class="table table-sm table-striped"><thead><tr><th>ID</th><th>Producto</th><th>Stock</th></tr></thead>
+        <tbody><tr *ngFor="let p of catalogo.productos()"><td>{{p.id}}</td><td>{{p.nombre}}</td><td>{{p.stock}}</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <p class="small text-secondary mt-3">Prueba: agrega un producto como administrador; aparecerá en la API REST, pero no en el archivo JSON estático. Esto demuestra la diferencia entre archivos JSON y un backend CRUD.</p>
+  </div>
+</div></section>

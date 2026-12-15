@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.angular/
+coverage/
+.DS_Store
+*.log
+# Compodoc se genera con npm run docs:build; si deseas mostrarlo en Git, puedes versionarlo.
+
+# Build y dependencias
+node_modules/
+dist/
+documentation/
+.angular/
+coverage/

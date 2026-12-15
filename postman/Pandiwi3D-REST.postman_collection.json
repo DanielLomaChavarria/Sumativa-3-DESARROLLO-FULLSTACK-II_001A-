@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Pandiwi 3D - S8 API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Demostración GET, POST, PUT y DELETE de JSON Server. Primero crear producto con POST, luego tomar el id del resultado."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /productos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/productos"
+      }
+    },
+    {
+      "name": "POST /productos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/productos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Producto prueba S8\",\n  \"categoria\": \"figuras\",\n  \"precio\": 7000,\n  \"descripcion\": \"Producto de prueba para Postman\",\n  \"imagen\": \"/img/dragon.svg\",\n  \"stock\": 5,\n  \"etiqueta\": \"REST\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"POST creado\", function () { pm.response.to.have.status(201); });",
+              "const creado = pm.response.json();",
+              "pm.collectionVariables.set(\"productId\", creado.id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /productos/{{productId}}",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/productos/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Producto prueba S8 editado\",\n  \"categoria\": \"figuras\",\n  \"precio\": 8500,\n  \"descripcion\": \"Modificado desde Postman PUT\",\n  \"imagen\": \"/img/dragon.svg\",\n  \"stock\": 7,\n  \"etiqueta\": \"REST\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /productos/{{productId}}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/productos/{{productId}}"
+      }
+    }
+  ]
+}

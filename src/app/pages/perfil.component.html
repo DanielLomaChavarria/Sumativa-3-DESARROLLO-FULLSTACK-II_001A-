@@ -1,0 +1,20 @@
+<div class="contenedor-cuenta"><div class="container py-5"><div class="row justify-content-center"><div class="col-12 col-lg-7"><div class="panel-cuenta">
+  <span class="seccion-kicker">DATOS FICTICIOS</span><h1 class="titulo-cuenta">Modificar perfil</h1>
+  <p class="text-secondary">Rol activo: <strong>{{sesion()?.rol}}</strong>. Los datos se guardan solo en este navegador.</p>
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="mb-3"><label class="form-label" for="perfilNombre">Nombre *</label>
+      <input id="perfilNombre" class="form-control" formControlName="nombre">
+      <small class="form-error" *ngIf="form.controls.nombre.touched && form.controls.nombre.invalid">Al menos 3 caracteres.</small></div>
+    <div class="mb-3"><label class="form-label" for="perfilCorreo">Correo de contacto *</label>
+      <input id="perfilCorreo" class="form-control" type="email" formControlName="correo">
+      <small class="form-error" *ngIf="form.controls.correo.touched && form.controls.correo.invalid">Correo inválido.</small></div>
+    <div class="mb-3"><label class="form-label" for="perfilDireccion">Dirección (opcional)</label>
+      <input id="perfilDireccion" class="form-control" formControlName="direccion"></div>
+    <button class="btn btn-primario" type="submit">Guardar cambios</button>
+    <p class="alert alert-info mt-3" *ngIf="aviso()" role="status">{{aviso()}}</p>
+  </form>
+  <div class="d-flex gap-3 flex-wrap mt-4">
+    <a routerLink="/historial" *ngIf="sesion()?.rol==='cliente'">Historial de compras</a>
+    <a routerLink="/administrador" *ngIf="sesion()?.rol==='administrador'">Administración</a>
+  </div>
+</div></div></div></div></div>

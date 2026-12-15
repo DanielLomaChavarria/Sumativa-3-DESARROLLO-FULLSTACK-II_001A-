@@ -1,0 +1,41 @@
+{
+  "name": "pandiwi3d-angular-s8-rest-docker",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --proxy-config proxy.conf.json --open",
+    "build": "ng build",
+    "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "docs:build": "compodoc -p tsconfig.doc.json -d documentation -n \"Pandiwi 3D - Full Stack II\"",
+    "docs:serve": "compodoc -p tsconfig.doc.json -d documentation -n \"Pandiwi 3D - Full Stack II\" -s -r 8080",
+    "api": "json-server --watch data/db.json --host 127.0.0.1 --port 3000",
+    "docs:serve:8090": "compodoc -p tsconfig.doc.json -d documentation -n \"Pandiwi 3D - Full Stack II\" -s -r 8090"
+  },
+  "dependencies": {
+    "@angular/common": "21.2.1",
+    "@angular/compiler": "21.2.1",
+    "@angular/core": "21.2.1",
+    "@angular/forms": "21.2.1",
+    "@angular/platform-browser": "21.2.1",
+    "@angular/router": "21.2.1",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "~0.16.3"
+  },
+  "devDependencies": {
+    "@angular/build": "21.2.1",
+    "@angular/cli": "21.2.1",
+    "@angular/compiler-cli": "21.2.1",
+    "@types/jasmine": "~5.1.0",
+    "jasmine-core": "~5.7.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.9.3",
+    "@compodoc/compodoc": "2.0.0",
+    "json-server": "0.17.4"
+  }
+}

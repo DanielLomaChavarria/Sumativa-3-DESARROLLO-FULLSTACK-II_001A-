@@ -1,0 +1,33 @@
+<div class="contenedor-cuenta"><div class="container py-5"><div class="row justify-content-center"><div class="col-12 col-lg-8"><div class="panel-cuenta">
+  <span class="seccion-kicker">FORMULARIO REACTIVO</span><h1 class="titulo-cuenta">Registro de clientes</h1>
+  <p class="text-secondary">Utiliza datos ficticios. La contraseña se valida, pero no se almacena.</p>
+  <form [formGroup]="form" (ngSubmit)="registrar()">
+    <div class="row g-3">
+      <div class="col-12 col-md-6"><label class="form-label" for="nombre">Nombre completo *</label>
+        <input id="nombre" class="form-control" formControlName="nombre">
+        <small class="form-error" *ngIf="form.controls.nombre.touched && form.controls.nombre.invalid">Escribe entre 3 y 80 caracteres.</small></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="usuario">Nombre de usuario *</label>
+        <input id="usuario" class="form-control" formControlName="usuario">
+        <small class="form-error" *ngIf="form.controls.usuario.touched && form.controls.usuario.invalid">Entre 4 y 25 caracteres: letras, números o guion bajo.</small></div>
+      <div class="col-12"><label class="form-label" for="correo">Correo electrónico *</label>
+        <input id="correo" type="email" class="form-control" formControlName="correo">
+        <small class="form-error" *ngIf="form.controls.correo.touched && form.controls.correo.invalid">Debes ingresar un correo válido.</small></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="clave">Contraseña *</label>
+        <input id="clave" type="password" class="form-control" formControlName="clave">
+        <small class="form-error" *ngIf="form.controls.clave.touched && form.controls.clave.invalid">6 a 18 caracteres, al menos una mayúscula, un número y un símbolo.</small></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="repetir">Repetir contraseña *</label>
+        <input id="repetir" type="password" class="form-control" formControlName="repetir">
+        <small class="form-error" *ngIf="(form.controls.repetir.touched && form.controls.repetir.invalid) || (form.controls.repetir.touched && form.hasError('clavesDistintas'))">Las dos contraseñas son obligatorias y deben coincidir.</small></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="fecha">Fecha de nacimiento *</label>
+        <input id="fecha" type="date" class="form-control" formControlName="fecha">
+        <small class="form-error" *ngIf="form.controls.fecha.touched && form.controls.fecha.invalid">Debes tener al menos 13 años y elegir una fecha real.</small></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="direccion">Dirección de despacho (opcional)</label>
+        <input id="direccion" class="form-control" formControlName="direccion">
+        <small class="form-error" *ngIf="form.controls.direccion.touched && form.controls.direccion.invalid">Máximo 120 caracteres.</small></div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap mt-4"><button type="submit" class="btn btn-primario">Registrar ficha ficticia</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="limpiar()">Limpiar formulario</button></div>
+    <div *ngIf="mensaje()" class="alert mt-3" [class.alert-success]="correcto()" [class.alert-danger]="!correcto()" role="status">{{mensaje()}}</div>
+  </form>
+  <p class="small text-secondary mt-3">El inicio de sesión utiliza cuentas predefinidas. <a routerLink="/login">Ir a ingresar</a>.</p>
+</div></div></div></div></div>

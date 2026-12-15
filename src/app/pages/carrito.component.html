@@ -1,0 +1,68 @@
+<!-- Carrito con ruta propia: /carrito (no redirige a la portada). -->
+<div class="contenedor-cuenta">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-9">
+        <section class="panel-cuenta" aria-labelledby="tituloCarrito">
+          <span class="seccion-kicker">COMPRA DE DEMOSTRACIÓN</span>
+          <h1 id="tituloCarrito" class="titulo-cuenta">🛒 Mi carrito</h1>
+          <p class="text-secondary">Revisa tus productos antes de confirmar la compra ficticia. No se realizarán cobros reales.</p>
+
+          <!-- Estado del carrito y mensajes de operaciones. -->
+          <p *ngIf="mensaje()" class="alert alert-info" role="status" aria-live="polite">{{ mensaje() }}</p>
+
+          <div *ngIf="!tienda.carrito().length" class="alert alert-secondary">
+            Tu carrito está vacío.
+            <a routerLink="/" class="alert-link">Explorar productos</a>
+          </div>
+
+          <!-- ngFor: detalle dinámico de los artículos añadidos. -->
+          <div *ngFor="let item of tienda.carrito()" class="item-carrito align-items-center justify-content-between flex-wrap">
+            <div>
+              <strong>{{ item.nombre }}</strong>
+              <div class="small text-secondary">
+                {{ item.precio | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }} por unidad
+              </div>
+              <div class="small text-secondary">
+                Subtotal: {{ (item.precio * item.cantidad) | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <label [for]="'cantidadCarrito'+item.id" class="small">Cantidad</label>
+              <input
+                [id]="'cantidadCarrito'+item.id"
+                class="form-control"
+                type="number"
+                min="1"
+                step="1"
+                style="width: 85px"
+                [ngModel]="item.cantidad"
+                (ngModelChange)="cambiarCantidad(item.id, $event)"
+              >
+              <button type="button" class="btn btn-outline-danger btn-sm" (click)="quitar(item.id)">Quitar</button>
+            </div>
+          </div>
+
+          <!-- Total calculado por TiendaService; compra sin backend. -->
+          <div *ngIf="tienda.carrito().length" class="mt-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <strong>{{ tienda.unidades() }} artículo(s)</strong>
+              <strong class="fs-4">Total: {{ tienda.total() | currency:'CLP':'symbol-narrow':'1.0-0':'es-CL' }}</strong>
+            </div>
+            <button class="btn btn-primario" type="button" (click)="comprar()">
+              Confirmar compra simulada
+            </button>
+            <p *ngIf="!auth.tieneRol('cliente')" class="small mt-3 mb-0">
+              <a routerLink="/login">Ingresar como cliente</a> es necesario para confirmar la compra.
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a routerLink="/" class="btn btn-outline-secondary">Seguir comprando</a>
+            <a *ngIf="auth.tieneRol('cliente')" routerLink="/historial" class="btn btn-outline-secondary">Ver mis compras</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

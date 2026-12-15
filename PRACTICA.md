@@ -1,0 +1,25 @@
+# Hoja de comprobación antes de grabar y entregar
+
+- [ ] `npm install` terminó sin errores.
+- [ ] `npm run build` compiló sin errores de Angular o TypeScript.
+- [ ] `npm start` abre http://localhost:4200.
+- [ ] Se ven las imágenes SVG, colores morados y tarjetas del catálogo.
+- [ ] Buscador y filtro de categoría funcionan (ngModel / ngFor).
+- [ ] Vista de detalle carga el producto seleccionado.
+- [ ] Login cliente y administrador funciona; rutas por rol se distinguen.
+- [ ] Registro rechaza formulario vacío, email inválido, contraseñas distintas y menores de 13 años.
+- [ ] Registro acepta clave de 6-18 caracteres con mayúscula, número y símbolo.
+- [ ] Botón Limpiar vacía el formulario.
+- [ ] Perfil actualiza nombre, correo y dirección ficticios.
+- [ ] Administración permite agregar, editar, eliminar y restaurar productos.
+- [ ] Administración permite agregar, editar, activar/desactivar y eliminar fichas.
+- [ ] Compra ficticia descuenta stock y aparece en historial de cliente.
+- [ ] Administrador cambia el estado del pedido.
+- [ ] Navegación y diseño se comprueban en móvil, tablet y escritorio.
+- [ ] `npm run test:ci` informa todas las pruebas aprobadas.
+- [ ] `npm run docs:build` genera la documentación Compodoc.
+- [ ] `npm run docs:serve` permite navegar Componentes, Servicios e Interfaces.
+- [ ] Repositorio Git actualizado (sin `node_modules`).
+- [ ] Trello con tarjetas y evidencias reales de avance.
+- [ ] Video Kaltura con ejecución, tests, código y documentación.
+- [ ] ZIP final contiene fuente Angular y enlaces compartidos en AVA.

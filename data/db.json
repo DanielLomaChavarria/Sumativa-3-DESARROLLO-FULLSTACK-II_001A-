@@ -1,0 +1,94 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Dragón articulado",
+      "categoria": "figuras",
+      "precio": 9900,
+      "descripcion": "Figura flexible de fantasía con movimiento en sus articulaciones.",
+      "imagen": "/img/dragon.svg",
+      "stock": 12,
+      "etiqueta": "Favorito"
+    },
+    {
+      "id": 2,
+      "nombre": "Astronauta espacial",
+      "categoria": "figuras",
+      "precio": 12900,
+      "descripcion": "Figura decorativa de astronauta para escritorios y estanterías.",
+      "imagen": "/img/astronauta.svg",
+      "stock": 8,
+      "etiqueta": "Nuevo"
+    },
+    {
+      "id": 3,
+      "nombre": "Llavero corazón",
+      "categoria": "llaveros",
+      "precio": 3500,
+      "descripcion": "Llavero con diseño de corazón, ideal para personalizar.",
+      "imagen": "/img/corazon.svg",
+      "stock": 25,
+      "etiqueta": "Personalizable"
+    },
+    {
+      "id": 4,
+      "nombre": "Llavero control gamer",
+      "categoria": "llaveros",
+      "precio": 3900,
+      "descripcion": "Accesorio de temática gamer para mochila o llaves.",
+      "imagen": "/img/control.svg",
+      "stock": 18,
+      "etiqueta": "Popular"
+    },
+    {
+      "id": 5,
+      "nombre": "Soporte de audífonos",
+      "categoria": "accesorios",
+      "precio": 11900,
+      "descripcion": "Soporte práctico para organizar un escritorio de juego o trabajo.",
+      "imagen": "/img/audifonos.svg",
+      "stock": 10,
+      "etiqueta": "Funcional"
+    },
+    {
+      "id": 6,
+      "nombre": "Porta lápices geométrico",
+      "categoria": "accesorios",
+      "precio": 6500,
+      "descripcion": "Organizador de escritorio con formas modernas.",
+      "imagen": "/img/lapices.svg",
+      "stock": 16,
+      "etiqueta": "Diseño"
+    },
+    {
+      "id": 7,
+      "nombre": "Maceta mini",
+      "categoria": "decoracion",
+      "precio": 5900,
+      "descripcion": "Pequeña maceta decorativa para una planta artificial.",
+      "imagen": "/img/maceta.svg",
+      "stock": 22,
+      "etiqueta": "Decoración"
+    },
+    {
+      "id": 8,
+      "nombre": "Luna luminosa",
+      "categoria": "decoracion",
+      "precio": 14900,
+      "descripcion": "Pieza decorativa con textura lunar. No incluye iluminación real.",
+      "imagen": "/img/luna.svg",
+      "stock": 7,
+      "etiqueta": "Destacado"
+    },
+    {
+      "nombre": "tralalero tralala",
+      "categoria": "figuras",
+      "precio": 8000,
+      "stock": 5,
+      "imagen": "/img/astronauta.svg",
+      "etiqueta": "",
+      "descripcion": "producto meme ",
+      "id": 9
+    }
+  ]
+}
